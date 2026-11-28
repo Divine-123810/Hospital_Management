@@ -1,0 +1,23 @@
+package org.example.healthcare.dto.request;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Schema(description = "Fields every user may change on his/her own account")
+public class ProfileUpdateRequest {
+
+    @Schema(example = "Grace Uwase")
+    @NotBlank(message = "Full name is required")
+    @Size(min = 3, max = 101, message = "Full name must be 3-101 characters")
+    private String fullName;
+
+    @Schema(example = "+250788123456")
+    @Pattern(regexp = PasswordRules.PHONE, message = PasswordRules.PHONE_MESSAGE)
+    private String phone;
+}
