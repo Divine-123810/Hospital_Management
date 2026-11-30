@@ -159,6 +159,7 @@ public class AuthService {
         return withTokens(userDetailsService.principalOf(user));
     }
 
+    @Transactional(rollbackFor = Exception.class)
     public AuthResponse withTokens(AuthenticatedUser user) {
         RefreshTokenService.IssuedToken refresh = refreshTokenService.issue(user.userId());
         return toResponse(user)
